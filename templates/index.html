@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python 3.12 Beginner Tutorial — Learn by Doing</title>
+    <meta name="description" content="A free, hands-on Python 3.12 tutorial. 13 lessons, 38 runnable code examples that execute in your browser, and 26 comprehension checks with instant feedback and XP.">
+    <meta name="author" content="Holger Kjærsgaard Pedersen">
+    <meta name="theme-color" content="#1e293b">
+
+    <!-- Open Graph / social preview -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Python 3.12 Beginner Tutorial — Learn by Doing">
+    <meta property="og:description" content="13 lessons, 38 examples that actually run in your browser, and 26 quiz checks with instant feedback. Free and open source.">
+    <meta property="og:image" content="/static/img/social-preview.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Python 3.12 Beginner Tutorial — Learn by Doing">
+    <meta name="twitter:description" content="13 lessons, 38 runnable examples, 26 quiz checks. Free and open source.">
+    <meta name="twitter:image" content="/static/img/social-preview.png">
+
+    <link rel="icon" href="/static/img/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/lesson.css">
+    <script src="/static/js/main.js"></script>
+    <script src="/static/js/lesson.js" defer></script>
+</head>
+<body>
+<header>
+    <h1>Python 3.12 for Absolute Beginners</h1>
+    <p>A complete, hands-on tutorial to get you coding in Python from day one</p>
+</header>
+<nav>
+    <a id="nav-intro" href="#intro">Intro</a>
+    <a id="nav-setup" href="#setup">Setup</a>
+    <a id="nav-variables" href="#variables">Variables</a>
+    <a id="nav-operators" href="#operators">Operators</a>
+    <a id="nav-controlflow" href="#controlflow">Controlflow</a>
+    <a id="nav-loops" href="#loops">Loops</a>
+    <a id="nav-functions" href="#functions">Functions</a>
+    <a id="nav-datastructures" href="#datastructures">Datastructures</a>
+    <a id="nav-strings" href="#strings">Strings</a>
+    <a id="nav-fileio" href="#fileio">Fileio</a>
+    <a id="nav-errorhandling" href="#errorhandling">Errorhandling</a>
+    <a id="nav-oop" href="#oop">Oop</a>
+    <a id="nav-modules" href="#modules">Modules</a>
+    <a id="nav-nextsteps" href="#nextsteps">Next Steps</a>
+    <span id="pyodide-status" class="loading">⏳ Loading Python…</span>
+</nav>
+<div class="container">
+<section id="intro">
+    <h2>1. Introduction to Python</h2>
+    <p>Python is a high-level, interpreted programming language known for its readability and simplicity. It was created by Guido van Rossum and first released in 1991.</p>
+    <h3>Why Python?</h3>
+    <ul>
+        <li><strong>Easy to learn:</strong> Clean syntax that reads like English.</li>
+        <li><strong>Versatile:</strong> Used in web development, data science, AI, automation, and more.</li>
+        <li><strong>Large community:</strong> Thousands of libraries and active support.</li>
+        <li><strong>Cross-platform:</strong> Runs on Windows, macOS, and Linux.</li>
+    </ul>
+    <div class="tip-box">
+        <strong>Tip:</strong> Python uses indentation (spaces) instead of curly braces to define code blocks.
+    </div>
+    <h3>Your First Program</h3>
+    <pre class="code-block" data-output="Hello, World!"><code>print("Hello, World!")</code></pre>
+    <div class="exercise-box">
+        <strong>Exercise:</strong> Try changing the message inside the quotes and run it again.
+    </div>
+</section>
+
+<section id="setup">
+    <h2>2. Setting Up Your Environment</h2>
+    <h3>Installing Python 3.12</h3>
+    <ol>
+        <li>Visit python.org/downloads</li>
+        <li>Download the latest Python 3.12 installer for your OS</li>
+        <li>Run the installer and check <strong>Add Python to PATH</strong></li>
+        <li>Verify: open a terminal and type <code>python --version</code></li>
+    </ol>
+    <pre class="code-block" data-output="[Terminal command - run in your own terminal]"><code>python --version
+# Output: Python 3.12.x</code></pre>
+    <h3>Using the Interactive Shell (REPL)</h3>
+    <p>Type <code>python</code> in your terminal to enter the interactive Python shell:</p>
+    <pre class="code-block" data-output="[Interactive Python shell - type exit() to quit]"><code>>>> 2 + 3
+5
+>>> print("Hello!")
+Hello!</code></pre>
+    <div class="tip-box">
+        <strong>Tip:</strong> The REPL is great for quick experiments. Type <code>exit()</code> or press Ctrl+D to quit.
+    </div>
+    <h3>Running a Python Script</h3>
+    <pre class="code-block" data-output="[Save this as hello.py, then run with python hello.py]"><code># hello.py
+print("Welcome to Python 3.12!")
+name = input("What is your name? ")
+print(f"Nice to meet you, {name}!")</code></pre>
+    <pre class="code-block" data-output="[Terminal command - run in your own terminal]"><code>python hello.py</code></pre>
+</section>
+<section id="variables">
+    <h2>3. Variables &amp; Data Types</h2>
+    <p>In Python, you do not need to declare variable types explicitly.</p>
+    <h3>Basic Types</h3>
+    <pre class="code-block" data-output="[Variables created: age=25, price=19.99, name=Alice, is_student=True]"><code># Integer (whole numbers)
+age = 25
+
+# Float (decimal numbers)
+price = 19.99
+
+# String (text)
+name = "Alice"
+
+# Boolean (True or False)
+is_student = True</code></pre>
+    <h3>Checking Types</h3>
+    <pre class="code-block" data-output="&lt;class 'int'&gt;
+&lt;class 'float'&gt;
+&lt;class 'str'&gt;
+"><code>x = 42
+print(type(x))       # &lt;class 'int'&gt;
+y = 3.14
+print(type(y))       # &lt;class 'float'&gt;
+z = "hello"
+print(type(z))       # &lt;class 'str'&gt;</code></pre>
+    <h3>Type Conversion</h3>
+    <pre class="code-block" data-output="[Types converted: num_int=100, num_float=100.0, age_str=25]"><code>num_str = "100"
+num_int = int(num_str)      # 100 (integer)
+num_float = float(num_str)  # 100.0 (float)
+age = 25
+age_str = str(age)          # "25" (string)</code></pre>
+    <div class="exercise-box">
+        <strong>Exercise:</strong> Create variables for your name, age, and height. Print each one with a label using f-strings.
+    </div>
+</section>
+
+<section id="operators">
+    <h2>4. Operators</h2>
+    <h3>Arithmetic Operators</h3>
+    <pre class="code-block" data-output="13
+7
+30
+3.3333333333333335
+3
+1
+1000
+"><code>a = 10
+b = 3
+print(a + b)    # Addition: 13
+print(a - b)    # Subtraction: 7
+print(a * b)    # Multiplication: 30
+print(a / b)    # Division: 3.333...
+print(a // b)   # Floor division: 3
+print(a % b)    # Modulus (remainder): 1
+print(a ** b)   # Exponentiation: 1000</code></pre>
+    <h3>Comparison Operators</h3>
+    <pre class="code-block" data-output="False
+True
+True
+False
+"><code>x = 5
+y = 10
+print(x == y)   # Equal: False
+print(x != y)   # Not equal: True
+print(x &lt; y)    # Less than: True
+print(x &gt; y)    # Greater than: False</code></pre>
+    <h3>Logical Operators</h3>
+    <pre class="code-block" data-output="False
+True
+False
+"><code>a = True
+b = False
+print(a and b)   # False (both must be True)
+print(a or b)    # True  (at least one True)
+print(not a)     # False (inverts the value)</code></pre>
+</section>
+<section id="controlflow">
+    <h2>5. Control Flow</h2>
+    <h3>If / Elif / Else</h3>
+    <pre class="code-block" data-output="Adult
+"><code>age = 18
+if age &lt; 13:
+    print("Child")
+elif age &lt; 18:
+    print("Teenager")
+else:
+    print("Adult")</code></pre>
+    <div class="tip-box">
+        <strong>Tip:</strong> Python uses colons (<code>:</code>) and indentation to define blocks. No curly braces needed!
+    </div>
+    <h3>Nested Conditionals</h3>
+    <pre class="code-block" data-output="Perfect weather!
+"><code>temperature = 25
+is_raining = False
+if temperature &gt; 20:
+    if is_raining:
+        print("Warm but rainy")
+    else:
+        print("Perfect weather!")
+else:
+    print("It is cold outside")</code></pre>
+    <div class="exercise-box">
+        <strong>Exercise:</strong> Write a program that asks for a number and prints whether it is positive, negative, or zero.
+    </div>
+</section>
+
+<section id="loops">
+    <h2>6. Loops</h2>
+    <h3>For Loop</h3>
+    <p>Iterates over a sequence (range, list, string):</p>
+    <pre class="code-block" data-output="0
+1
+2
+3
+4
+apple
+banana
+cherry
+P
+y
+t
+h
+o
+n
+"><code># Using range()
+for i in range(5):
+    print(i)        # Prints 0, 1, 2, 3, 4
+
+# Iterating over a list
+fruits = ["apple", "banana", "cherry"]
+for fruit in fruits:
+    print(fruit)
+
+# Iterating over a string
+for char in "Python":
+    print(char)</code></pre>
+    <h3>While Loop</h3>
+    <p>Repeats as long as a condition is True:</p>
+    <pre class="code-block" data-output="0
+1
+2
+3
+4
+"><code>count = 0
+while count &lt; 5:
+    print(count)
+    count += 1      # Do not forget to update!</code></pre>
+    <h3>Loop Control</h3>
+    <pre class="code-block" data-output="0
+1
+2
+3
+4
+0
+1
+3
+4
+"><code># break - exits the loop early
+for i in range(10):
+    if i == 5:
+        break
+    print(i)        # Prints 0, 1, 2, 3, 4
+
+# continue - skips to next iteration
+for i in range(5):
+    if i == 2:
+        continue
+    print(i)        # Prints 0, 1, 3, 4</code></pre>
+    <div class="exercise-box">
+        <strong>Exercise:</strong> Write a program that prints all even numbers from 1 to 20 using a for loop.
+    </div>
+</section>
+<section id="functions">
+    <h2>7. Functions</h2>
+    <p>Functions are reusable blocks of code defined with the <code>def</code> keyword.</p>
+    <h3>Defining and Calling Functions</h3>
+    <pre class="code-block" data-output="Hello, World!
+"><code># Simple function
+def greet():
+    print("Hello, World!")
+
+greet()   # Call the function</code></pre>
+    <h3>Parameters and Return Values</h3>
+    <pre class="code-block" data-output="Hello, Alice!
+"><code># Function with parameters
+def greet(name):
+    return f"Hello, {name}!"
+
+message = greet("Alice")
+print(message)    # Hello, Alice!</code></pre>
+    <h3>Default Parameters</h3>
+    <pre class="code-block" data-output="9
+27
+"><code># Default parameter value
+def power(base, exponent=2):
+    return base ** exponent
+
+print(power(3))      # 9 (uses default exponent=2)
+print(power(3, 3))   # 27</code></pre>
+    <h3>*args and **kwargs</h3>
+    <pre class="code-block" data-output="10
+name: Alice
+age: 30
+"><code># Variable number of arguments
+def total(*numbers):
+    return sum(numbers)
+
+print(total(1, 2, 3, 4))   # 10
+
+# Keyword arguments
+def introduce(**info):
+    for key, value in info.items():
+        print(f"{key}: {value}")
+
+introduce(name="Alice", age=30)</code></pre>
+    <div class="exercise-box">
+        <strong>Exercise:</strong> Write a function called <code>is_even(n)</code> that returns True if n is even, False otherwise.
+    </div>
+</section>
+
+<section id="datastructures">
+    <h2>8. Data Structures</h2>
+    <h3>Lists (Ordered, Mutable)</h3>
+    <pre class="code-block" data-output="apple
+cherry
+[1, 2, 3]
+[0, 1, 2]
+[0, 2, 4]
+"><code># Creating a list
+fruits = ["apple", "banana", "cherry"]
+print(fruits[0])     # apple
+print(fruits[-1])    # cherry (last element)
+fruits.append("date")
+fruits.insert(1, "blueberry")
+fruits.remove("banana")
+last = fruits.pop()
+numbers = [0, 1, 2, 3, 4, 5]
+print(numbers[1:4])   # [1, 2, 3]
+print(numbers[:3])    # [0, 1, 2]
+print(numbers[::2])   # [0, 2, 4]</code></pre>
+    <h3>Tuples (Ordered, Immutable)</h3>
+    <pre class="code-block" data-output="10
+20
+"><code>coordinates = (10, 20)
+rgb = (255, 128, 0)
+x, y = coordinates
+print(x)    # 10
+print(y)    # 20</code></pre>
+    <h3>Dictionaries (Key-Value Pairs)</h3>
+    <pre class="code-block" data-output="Alice
+30
+name: Alice
+age: 31
+city: New York
+email: alice@example.com
+"><code>person = {
+    "name": "Alice",
+    "age": 30,
+    "city": "New York"
+}
+print(person["name"])        # Alice
+print(person.get("age"))     # 30
+person["email"] = "alice@example.com"
+person["age"] = 31
+for key, value in person.items():
+    print(f"{key}: {value}")</code></pre>
+    <h3>Sets (Unique Elements)</h3>
+    <pre class="code-block" data-output="{1, 2, 3, 4, 5}
+{3}
+"><code>colors = {"red", "green", "blue"}
+colors.add("yellow")
+a = {1, 2, 3}
+b = {3, 4, 5}
+print(a | b)   # Union: {1, 2, 3, 4, 5}
+print(a &amp; b)   # Intersection: {3}</code></pre>
+    <div class="exercise-box">
+        <strong>Exercise:</strong> Create a dictionary for a student with keys "name", "grades" (a list), and "average". Calculate the average from the grades.
+    </div>
+</section>
+<section id="strings">
+    <h2>9. Strings</h2>
+    <h3>String Operations</h3>
+    <pre class="code-block" data-output="14
+Hello
+Python!
+hello, python!
+HELLO, PYTHON!
+Hello, World!
+Hello - Python!
+"><code>text = "Hello, Python!"
+print(len(text))           # 14
+print(text[0:5])           # Hello
+print(text[7:])            # Python!
+print(text.lower())        # hello, python!
+print(text.upper())        # HELLO, PYTHON!
+print(text.replace("Python", "World"))   # Hello, World!
+words = text.split(", ")
+joined = " - ".join(words)
+print(joined)</code></pre>
+    <h3>F-Strings (Formatted Strings)</h3>
+    <pre class="code-block" data-output="My name is Alice and I am 30 years old.
+The total with tax is $21.99
+"><code>name = "Alice"
+age = 30
+message = f"My name is {name} and I am {age} years old."
+print(message)
+price = 19.99
+tax = f"The total with tax is ${price * 1.1:.2f}"
+print(tax)</code></pre>
+    <div class="exercise-box">
+        <strong>Exercise:</strong> Write a function that takes a sentence and returns it reversed (e.g., "hello" becomes "olleh").
+    </div>
+</section>
+
+<section id="fileio">
+    <h2>10. File I/O</h2>
+    <h3>Writing to a File</h3>
+    <pre class="code-block" data-output="[File notes.txt created with 3 lines]"><code># Writing (overwrites existing content)
+with open("notes.txt", "w") as f:
+    f.write("Line 1\n")
+    f.write("Line 2\n")
+
+# Appending (adds to end of file)
+with open("notes.txt", "a") as f:
+    f.write("Line 3\n")</code></pre>
+    <h3>Reading from a File</h3>
+    <pre class="code-block" data-output="Line 1
+Line 2
+Line 3
+
+Line 1
+Line 2
+Line 3"><code># Read entire file
+with open("notes.txt", "r") as f:
+    content = f.read()
+    print(content)
+
+# Read line by line
+with open("notes.txt", "r") as f:
+    for line in f:
+        print(line.strip())</code></pre>
+    <div class="tip-box">
+        <strong>Tip:</strong> Always use the <code>with</code> statement when working with files. It automatically closes the file when done.
+    </div>
+    <h3>Working with JSON Files</h3>
+    <pre class="code-block" data-output="Alice
+"><code>import json
+data = {"name": "Alice", "age": 30}
+with open("data.json", "w") as f:
+    json.dump(data, f, indent=2)
+
+with open("data.json", "r") as f:
+    loaded = json.load(f)
+    print(loaded["name"])   # Alice</code></pre>
+    <div class="exercise-box">
+        <strong>Exercise:</strong> Create a program that writes your name and age to a text file, then reads it back and prints it.
+    </div>
+</section>
+<section id="errorhandling">
+    <h2>11. Error Handling</h2>
+    <h3>Try / Except</h3>
+    <pre class="code-block" data-output="Cannot divide by zero!
+'abc' is not a valid number!
+Cannot divide by zero!
+10 / 5 = 2.0
+"><code># Basic try/except
+try:
+    result = 10 / 0
+except ZeroDivisionError:
+    print("Cannot divide by zero!")
+
+# Catching multiple errors (demo with hardcoded values)
+test_values = ["abc", "0", "5"]
+for val in test_values:
+    try:
+        num = int(val)
+        result = 10 / num
+        print(f"10 / {val} = {result}")
+    except ValueError:
+        print(f"'{val}' is not a valid number!")
+    except ZeroDivisionError:
+        print("Cannot divide by zero!")</code></pre>
+    <h3>Try / Except / Else / Finally</h3>
+    <pre class="code-block" data-output="Result is 5.0
+Done!
+"><code>try:
+    result = 10 / 2
+except ZeroDivisionError:
+    print("Error!")
+else:
+    # Runs only if no exception occurred
+    print(f"Result is {result}")
+finally:
+    # Always runs
+    print("Done!")</code></pre>
+    <h3>Raising Exceptions</h3>
+    <pre class="code-block" data-output="Age must be between 0 and 150
+"><code># Custom exceptions
+def set_age(age):
+    if age < 0 or age > 150:
+        raise ValueError("Age must be between 0 and 150")
+    return age
+
+try:
+    set_age(-5)
+except ValueError as e:
+    print(e)</code></pre>
+    <div class="exercise-box">
+        <strong>Exercise:</strong> Write a function that asks for two numbers and divides them. Use try/except to handle invalid input and division by zero.
+    </div>
+</section>
+
+<section id="oop">
+    <h2>12. Classes &amp; Object-Oriented Programming</h2>
+    <h3>Defining a Class</h3>
+    <pre class="code-block" data-output="Buddy
+Buddy says Woof!
+"><code># Basic class definition
+class Dog:
+    def __init__(self, name, breed):
+        self.name = name
+        self.breed = breed
+
+    def bark(self):
+        return f"{self.name} says Woof!"
+
+# Creating instances
+dog1 = Dog("Buddy", "Golden Retriever")
+print(dog1.name)     # Buddy
+print(dog1.bark())   # Buddy says Woof!</code></pre>
+    <h3>Inheritance</h3>
+    <pre class="code-block" data-output="Whiskers says Meow!
+"><code># Parent class
+class Animal:
+    def __init__(self, name):
+        self.name = name
+
+    def speak(self):
+        return "..."
+
+# Child class
+class Cat(Animal):
+    def speak(self):
+        return f"{self.name} says Meow!"
+
+cat = Cat("Whiskers")
+print(cat.speak())   # Whiskers says Meow!</code></pre>
+    <div class="exercise-box">
+        <strong>Exercise:</strong> Create a class called <code>BankAccount</code> with methods for depositing and withdrawing money. Ensure the balance never goes negative.
+    </div>
+</section>
+
+<section id="modules">
+    <h2>13. Modules &amp; Pip</h2>
+    <h3>Importing Modules</h3>
+    <pre class="code-block" data-output="[Random values and today's timestamp differ on every run]"><code># Import entire module
+import math
+print(math.sqrt(16))      # 4.0
+
+# Import specific functions
+from random import randint, choice
+print(randint(1, 10))     # Random number 1-10
+print(choice(["a", "b"])) # Random choice
+
+# Import with alias
+from datetime import datetime as dt
+now = dt.now()
+print(now)</code></pre>
+    <h3>Creating Your Own Module</h3>
+    <p>Create a file called <code>mymath.py</code>:</p>
+    <pre class="code-block" data-output="[Module definition - save this as mymath.py]"><code># mymath.py
+def add(a, b):
+    return a + b
+
+def multiply(a, b):
+    return a * b</code></pre>
+    <p>Then use it in another file:</p>
+    <pre class="code-block" data-output="[Requires mymath.py from the previous step]"><code>import mymath
+result = mymath.add(5, 3)
+print(result)   # 8</code></pre>
+    <h3>Installing Packages with Pip</h3>
+    <pre class="code-block" data-output="[Terminal command - run in your own terminal]"><code># Install a package
+pip install requests
+
+# Use it in your code
+import requests
+response = requests.get("https://api.github.com")
+print(response.status_code)  # 200</code></pre>
+    <div class="tip-box">
+        <strong>Tip:</strong> Use virtual environments: <code>python -m venv myenv</code>, then activate with <code>myenv\Scripts\activate</code> (Windows) or <code>source myenv/bin/activate</code> (Mac/Linux).
+    </div>
+    <div class="exercise-box">
+        <strong>Exercise:</strong> Create a module called <code>utils.py</code> with functions for converting Celsius to Fahrenheit and vice versa.
+    </div>
+</section>
+
+<section id="nextsteps">
+    <h2>What is Next?</h2>
+    <p>Congratulations! You have covered the fundamentals of Python 3.12.</p>
+    <ul>
+        <li><strong>Build projects:</strong> Create a calculator, to-do list app, or web scraper.</li>
+        <li><strong>Learn frameworks:</strong> Flask/Django for web development, Pandas for data analysis.</li>
+        <li><strong>Explore APIs:</strong> Learn to work with REST APIs using the requests library.</li>
+        <li><strong>Practice daily:</strong> Consistency is key to mastering any programming language.</li>
+    </ul>
+    <div class="tip-box">
+        <strong>Remember:</strong> The best way to learn Python is by writing code. Do not just read - type out every example and experiment with variations!
+    </div>
+</section>
+
+</div>
+
+<footer>
+    <p>Python 3.12 Beginner Tutorial &mdash; Built with Flask</p>
+</footer>
+
+</body>
+</html>

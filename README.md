@@ -9,6 +9,7 @@ No installs for the reader. No sign-up. Free and open source.
 [![Flask](https://img.shields.io/badge/Flask-3.x-000000?logo=flask&logoColor=white)](https://flask.palletsprojects.com/)
 [![Pyodide](https://img.shields.io/badge/Pyodide-WASM-F9A825)](https://pyodide.org/)
 [![Tests](https://img.shields.io/badge/tests-36%20passing-brightgreen)](tests/)
+[![CI](https://github.com/holgerkpedersen/pytut/actions/workflows/tests.yml/badge.svg)](https://github.com/holgerkpedersen/pytut/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 [Quick start](#-quick-start) · [Features](#-features) · [Screenshots](#-screenshots) · [How it works](#-how-it-works) · [Testing](#-testing)
@@ -137,6 +138,8 @@ a test enforces that they never claim a concrete output.
 ## 🧪 Testing
 
 ```bash
+pip install -r requirements-dev.txt
+python example_checker.py     # do the documented outputs still match CPython?
 python -m pytest tests -q
 ```
 
@@ -148,6 +151,11 @@ python -m pytest tests -q
 * `tests/test_lesson.py` — every question is well-formed; the answer key never
   leaks through `/api/quiz`.
 * `tests/test_output_transcript.py` — end-to-end transcript check with real runs.
+
+Every push and pull request runs both commands on Python 3.12 via
+[GitHub Actions](.github/workflows/tests.yml) — so the badge above is real, not
+decorative. A tutorial about not trusting unverified output should not ship
+unverified output.
 
 ## 🤝 Contributing
 
